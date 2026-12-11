@@ -14,6 +14,7 @@ pub mod parser;
 
 #[cfg(feature = "cli")]
 pub mod repl;
+pub mod support_notice;
 
 pub use interpreter::{InterpError, Interpreter};
 pub use parser::{parse_program, Block, Op};
