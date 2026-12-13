@@ -52,6 +52,7 @@ struct Args {
 
 fn main() {
     let args = Args::parse();
+    gaidheal::support_notice::maybe_show_support_hint();
 
     // No file: interactive REPL, sharing stdin between program input and faigh reads.
     let Some(file) = args.file else {
