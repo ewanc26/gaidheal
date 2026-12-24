@@ -113,7 +113,6 @@ impl<R: Read> InputReader<R> {
     /// whitespace remains before EOF. Whitespace is the ASCII class, so
     /// compiled programs use the identical definition via `isspace`.
     fn read_token(&mut self) -> Result<Option<String>, InterpError> {
-        // Skip leading whitespace.
         loop {
             match self.read_code_point()? {
                 None => return Ok(None),
@@ -121,7 +120,6 @@ impl<R: Read> InputReader<R> {
                 Some(c) => {
                     let mut token = String::new();
                     token.push(c);
-                    // Collect until the next whitespace or EOF.
                     loop {
                         match self.read_code_point()? {
                             None => return Ok(Some(token)),
@@ -383,8 +381,6 @@ impl<R: Read, W: Write> Interpreter<R, W> {
             },
         }
     }
-
-    // Stack helpers ─────────────────────────────────────────────────────
 
     fn push(&mut self, v: f64) -> Result<(), InterpError> {
         if self.stack.len() >= self.limit {
