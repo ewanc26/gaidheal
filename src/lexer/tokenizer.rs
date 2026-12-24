@@ -163,7 +163,6 @@ impl<'a> Tokenizer<'a> {
     pub fn tokenize(mut self) -> Result<Vec<Spanned>, LexError> {
         let mut tokens = Vec::new();
         loop {
-            // Skip whitespace and comments.
             match self.peek() {
                 None => {
                     tokens.push(Spanned { token: Token::Eof, line: self.line });
